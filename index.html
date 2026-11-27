@@ -175,7 +175,7 @@
                     <li><a href="#vinicola" class="hover:text-gold transition-colors">Vinícola</a></li>
                     <li><a href="membros.html" class="hover:text-gold transition-colors">Membros</a></li>
                     <li><a href="doacoes.html" class="hover:text-gold transition-colors">Doações</a></li>
-                    <li><a href="#skip" class="hover:text-gold transition-colors">Skip</a></li>
+                    <li><a href="#skip" class="hover:text-gold transition-colors">Ações</a></li>
                     <li><a href="#contato" class="hover:text-gold transition-colors">Contato</a></li>
                 </ul>
             </nav>
@@ -255,8 +255,8 @@
   // não esteja nesse mapa continua aparecendo no idioma original — assim a
   // gente não perde a visibilidade real caso surja um erro novo/desconhecido.
   const WOLVESVILLE_MESSAGE_TRANSLATIONS = {
-    "No active quest": "Nenhuma missão ativa ou tempo já skipado.",
-    "No active quest or already claimed time": "Nenhuma missão ativa ou tempo já skipado."
+    "No active quest": "Não há espera pra pular agora (a missão ainda está em andamento, ou o tier atual precisa ser resgatado antes).",
+    "No active quest or already claimed time": "Não há espera pra pular agora (a missão ainda está em andamento, ou o tier atual precisa ser resgatado antes)."
   };
 
   function translateWolvesvilleMessage(message) {
@@ -310,7 +310,7 @@
                             <p class="text-xs uppercase tracking-wide text-cream/50">Colíderes</p>
                             <p class="text-cream/90">
                                 <a href="https://api.whatsapp.com/send/?phone=5511918700879&text&type=phone_number&app_absent=0" class="hover:text-gold transition-colors">amy</a>,
-                                Barreto, Bibis, Milennaa, Pocoyo_ e Pedrom
+                                Milennaa, Pocoyo_ e Pedrom
                             </p>
                         </div>
                     </div>
@@ -450,7 +450,11 @@
             body: JSON.stringify({ email, password, turnstileToken })
           });
           const j = await r.json();
-          if (!r.ok) throw new Error("Não foi possível entrar. Verifique seu e-mail e senha.");
+          if (!r.ok) {
+            // Erro de servidor (5xx) = problema de configuração, não de credenciais: mostra o detalhe.
+            if (r.status >= 500 && j?.detail) throw new Error(j.detail);
+            throw new Error("Não foi possível entrar. Verifique seu e-mail e senha.");
+          }
 
 
           localStorage.setItem("vinicola_token", j.token);
