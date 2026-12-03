@@ -199,6 +199,22 @@
             box-shadow: 0 2px 10px var(--snow);
             animation-delay: 1.65s;
         }
+.santa-hat {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6.8rem;
+    /* translate(X, Y) move para direita/esquerda e cima/baixo sem depender de top/right */
+    transform: translate(-0px, -28px) rotate(43deg);
+    transform-origin: bottom center;
+    pointer-events: none;
+    z-index: 20;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45));
+}
+        @media (min-width: 768px) {
+            .santa-hat { width: 7rem; top: -1.9rem; right: -0.8rem; }
+        }
+
         @keyframes twinkle {
             0% { opacity: 0.35; transform: scale(0.92); }
             100% { opacity: 1; transform: scale(1.06); }
@@ -269,7 +285,7 @@
             <nav class="w-full md:w-auto">
                 <ul class="flex flex-wrap justify-center md:flex-nowrap md:justify-end gap-x-4 gap-y-1.5 md:gap-x-8 text-xs sm:text-sm tracking-wide text-snow/85 font-body">
                     <li><a href="#vinicola" class="hover:text-champagne transition-colors">Vinícola</a></li>
-                    <li><a href="membros.html" class="hover:text-champagne transition-colors">Membros</a></li>
+                    <li><a href="/vinicolawov/membros.html" class="hover:text-champagne transition-colors">Membros</a></li>
                     <li><a href="doacoes.html" class="hover:text-champagne transition-colors">Doações</a></li>
                     <li><a href="#skip" class="hover:text-champagne transition-colors">Ações</a></li>
                     <li><a href="#contato" class="hover:text-champagne transition-colors">Contato</a></li>
@@ -293,22 +309,17 @@
 
          <section id="vinicola" class="container mx-auto px-4 pt-16 pb-16 flex flex-col items-center text-center">
 
-            <!-- Emblema com Gorro de Papai Noel -->
             <div class="wine-float reveal reveal-1 mb-10 relative inline-block">
-                <svg class="w-24 h-24 md:w-28 md:h-28 absolute -top-8 -left-4 md:-top-9 md:-left-5 z-20 -rotate-12 drop-shadow-[0_6px_10px_rgba(0,0,0,0.6)] pointer-events-none"
-                     viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <!-- Corpo do gorro -->
-                    <path d="M22 76C26 42 54 18 92 22C98 23 102 32 98 42C94 52 84 56 84 56C72 48 54 58 46 76H22Z" fill="#B3302E"/>
-                    <path d="M22 76C26 42 54 18 92 22C74 28 52 44 46 76H22Z" fill="#8E2220" opacity="0.45"/>
-                    <!-- Pompom -->
-                    <circle cx="98" cy="48" r="11" fill="#F4EEDD"/>
-                    <circle cx="95" cy="45" r="4" fill="#FFFFFF" opacity="0.7"/>
-                    <!-- Aba branca peluda -->
-                    <rect x="14" y="68" width="66" height="17" rx="8.5" fill="#F4EEDD"/>
-                    <rect x="14" y="77" width="66" height="8" rx="4" fill="#E3DAC3" opacity="0.6"/>
+                <img src="/assets/imgs/winelogo.jpg" alt="Emblema do Clã Vinícola" class="glow-ring rounded-full w-48 h-48 md:w-56 md:h-56 object-cover">
+                <svg class="santa-hat" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M14 84 C 22 38, 58 10, 100 30 C 88 40, 84 62, 96 84 Z" fill="#D32F2F"/>
+                    <path d="M70 20 C 88 24, 94 30, 100 30 C 88 40, 84 62, 96 84 L 80 84 C 78 62, 80 38, 70 20 Z" fill="#B71C1C"/>
+                    <rect x="6" y="76" width="98" height="24" rx="12" fill="#F7F7F7"/>
+                    <rect x="6" y="90" width="98" height="10" rx="5" fill="#E3E3E3"/>
+                    <circle cx="104" cy="30" r="12" fill="#FFFFFF"/>
+                    <circle cx="100" cy="26" r="4" fill="#EDEDED"/>
                 </svg>
-
-                <img src="/assets/imgs/winelogo.jpg" alt="Emblema do Clã Vinícola" class="glow-ring rounded-full w-48 h-48 md:w-56 md:h-56 object-cover relative z-10">
+            </div>
             </div>
 
             <h2 class="reveal reveal-2 title-font text-4xl md:text-5xl font-semibold text-snow mb-4 max-w-2xl">
@@ -461,7 +472,7 @@
                             <p class="text-xs uppercase tracking-wide text-snow/50">Colíderes</p>
                             <p class="text-snow/90">
                                 <a href="https://api.whatsapp.com/send/?phone=5511918700879&text&type=phone_number&app_absent=0" class="hover:text-champagne transition-colors">amy</a>,
-                                Milennaa, Pocoyo_ e Pedrom
+                                Barreto, Bibis, Milennaa, Pocoyo_ e Pedrom
                             </p>
                         </div>
                     </div>
